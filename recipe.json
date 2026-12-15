@@ -1,0 +1,59 @@
+{
+  "id": "apick-competitor-sitemap-export",
+  "bin": "competitor-sitemap-export",
+  "title": "경쟁사 페이지 구조 내보내기",
+  "description": "경쟁 사이트의 페이지 주소 구조를 목록으로 뽑아 콘텐츠 구성을 파악합니다.",
+  "usage": "<파일.txt|값...>",
+  "input": {
+    "type": "lines",
+    "normalize": "url"
+  },
+  "options": [
+    {
+      "name": "search",
+      "help": "URL 에 포함될 단어"
+    },
+    {
+      "name": "count",
+      "help": "최대 URL 수",
+      "default": "200"
+    }
+  ],
+  "steps": [
+    {
+      "id": "main",
+      "endpoint": "/rest/web_map",
+      "params": {
+        "url": "{input}",
+        "search": "{opt.search}",
+        "limit": "{opt.count}"
+      }
+    }
+  ],
+  "columns": [
+    {
+      "name": "사이트",
+      "path": [
+        "$input"
+      ]
+    },
+    {
+      "name": "URL",
+      "path": [
+        "_value"
+      ]
+    }
+  ],
+  "rows": {
+    "path": [
+      "urls",
+      "links"
+    ]
+  },
+  "summary": [
+    {
+      "type": "count",
+      "title": "URL 수"
+    }
+  ]
+}

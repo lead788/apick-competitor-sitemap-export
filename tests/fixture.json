@@ -1,0 +1,41 @@
+{
+  "sampleKind": "lines",
+  "sampleFile": "sample.txt",
+  "sampleValues": [
+    "https://example.com"
+  ],
+  "sampleOptions": {},
+  "mock": {
+    "/rest/web_map": {
+      "urls": [
+        "https://example.com/",
+        "https://example.com/about"
+      ],
+      "cost": 10
+    }
+  },
+  "expect": {
+    "URL": "https://example.com/"
+  },
+  "expectedRows": [
+    {
+      "입력값": "https://example.com",
+      "사이트": "https://example.com/",
+      "URL": "https://example.com/",
+      "처리상태": "완료"
+    },
+    {
+      "입력값": "https://example.com",
+      "사이트": "https://example.com/",
+      "URL": "https://example.com/about",
+      "처리상태": "완료"
+    }
+  ],
+  "expectedEndpoints": [
+    "/rest/web_map"
+  ],
+  "expectedFirstParams": {
+    "url": "https://example.com/",
+    "limit": "200"
+  }
+}
